@@ -1,5 +1,6 @@
 [workspace]
 members = [
-    "contracts/payment-processing"
+    "contracts/solarisflow",
+    "cli/solarisflow-cli"
 ]
 resolver = "2"

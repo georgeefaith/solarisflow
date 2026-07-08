@@ -21,4 +21,11 @@ pub enum ContractError {
     InsufficientMerchantBalance = 16,
     MultiSigIncomplete = 17,
     InvalidArguments = 18,
+    ContractPaused = 19,
+    TokenNotAllowed = 20,
+    LargePaymentExceeded = 21,
+    MinRefundAmountNotMet = 22,
+    PaymentRequestExpired = 23,
+    PaymentRequestAlreadyPaid = 24,
+    MultiSigExpired = 25,
 }

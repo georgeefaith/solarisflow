@@ -1,0 +1,11 @@
+{
+  "name": "solarisflow-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --port 3000 --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}
