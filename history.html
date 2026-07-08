@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarisFlow - Payment History</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0b0f19;
+      --color-surface: rgba(17, 24, 39, 0.7);
+      --color-border: rgba(255, 255, 255, 0.08);
+      --color-primary: #3b82f6;
+      --color-text-primary: #f8fafc;
+      --color-text-secondary: #94a3b8;
+    }
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text-primary);
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background-image: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #d946ef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      margin-bottom: 1.5rem;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .form-control {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-primary);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+    }
+    .btn {
+      background: #3b82f6;
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+    }
+    th {
+      color: var(--color-text-secondary);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SolarisFlow</h1>
+    <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">Payment History Dashboard</p>
+    
+    <div class="card">
+      <h3 style="margin-top:0;">Filters</h3>
+      <div class="filter-bar">
+        <input type="text" class="form-control" id="search-merchant" placeholder="Merchant address...">
+        <select class="form-control" id="status-filter">
+          <option value="Any">All Statuses</option>
+          <option value="Completed">Completed</option>
+          <option value="PartiallyRefunded">Partially Refunded</option>
+          <option value="FullyRefunded">Fully Refunded</option>
+        </select>
+        <button class="btn" onclick="applyFilters()">Query On-Chain</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <table id="payments-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Payer</th>
+            <th>Merchant</th>
+            <th>Amount</th>
+            <th>Memo</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const mockPayments = [
+      { order_id: "ORDER_001", payer: "GBPAY...1", merchant: "GBMER...1", amount: "1500 XLM", memo: "Web subscription", status: "Completed" },
+      { order_id: "ORDER_002", payer: "GBPAY...2", merchant: "GBMER...1", amount: "200 XLM", memo: "Consulting hours", status: "PartiallyRefunded" },
+      { order_id: "ORDER_003", payer: "GBPAY...3", merchant: "GBMER...2", amount: "40 XLM", memo: "Coffee Beans", status: "Completed" },
+    ];
+
+    function renderTable(data) {
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = '';
+      data.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><code>${p.order_id}</code></td>
+          <td><code>${p.payer}</code></td>
+          <td><code>${p.merchant}</code></td>
+          <td>${p.amount}</td>
+          <td>${p.memo}</td>
+          <td><span style="color: ${p.status === 'Completed' ? '#10b981' : '#f59e0b'}">${p.status}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function applyFilters() {
+      const status = document.getElementById('status-filter').value;
+      const merchant = document.getElementById('search-merchant').value;
+      let filtered = mockPayments;
+      if (status !== 'Any') {
+        filtered = filtered.filter(p => p.status === status);
+      }
+      if (merchant) {
+        filtered = filtered.filter(p => p.merchant.toLowerCase().includes(merchant.toLowerCase()));
+      }
+      renderTable(filtered);
+    }
+
+    renderTable(mockPayments);
+  </script>
+</body>
+</html>

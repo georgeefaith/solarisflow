@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarisFlow - Multisig Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0b0f19;
+      --color-surface: rgba(17, 24, 39, 0.7);
+      --color-border: rgba(255, 255, 255, 0.08);
+      --color-primary: #3b82f6;
+      --color-text-primary: #f8fafc;
+      --color-text-secondary: #94a3b8;
+    }
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text-primary);
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background-image: radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #d946ef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+      margin-bottom: 1.5rem;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    label {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+      font-weight: 500;
+    }
+    .form-control {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-primary);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn {
+      background: #3b82f6;
+      border: none;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SolarisFlow</h1>
+    <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">Multi-Signature Payment Portal</p>
+
+    <div class="card">
+      <h3 style="margin-top:0; font-family:'Outfit';">Initiate Multisig Payment</h3>
+      <form id="multisig-form" onsubmit="initiateMultisig(event)">
+        <div class="form-group">
+          <label>Merchant Wallet Address</label>
+          <input type="text" class="form-control" id="merchant" placeholder="e.g. GBMER..." required>
+        </div>
+        <div class="form-group">
+          <label>Payment Amount (in XLM)</label>
+          <input type="number" class="form-control" id="amount" placeholder="e.g. 500" required>
+        </div>
+        <div class="form-group">
+          <label>Authorized Signers (comma-separated addresses)</label>
+          <input type="text" class="form-control" id="signers" placeholder="e.g. GBSIGN1..., GBSIGN2..." required>
+        </div>
+        <div class="form-group">
+          <label>Required Signatures Threshold</label>
+          <input type="number" class="form-control" id="threshold" value="2" min="1" required>
+        </div>
+        <button type="submit" class="btn">Initiate Multisig Flow</button>
+      </form>
+    </div>
+
+    <div class="card" id="signing-console" style="display:none;">
+      <h3 style="margin-top:0; font-family:'Outfit';">Approvals Console</h3>
+      <p style="color: var(--color-text-secondary);">Active Multi-Sig ID: <code id="active-ms-id"></code></p>
+      <p>Approvals Gathered: <strong id="approvals-count">0</strong> / <strong id="required-count">2</strong></p>
+      
+      <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+        <button class="btn" onclick="signPayment('Signer 1')">Sign as Signer 1</button>
+        <button class="btn" onclick="signPayment('Signer 2')">Sign as Signer 2</button>
+        <button class="btn" style="background:#10b981;" id="exec-btn" onclick="executePayment()" disabled>Execute Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let approvals = 0;
+    let threshold = 2;
+
+    function initiateMultisig(e) {
+      e.preventDefault();
+      threshold = parseInt(document.getElementById('threshold').value);
+      document.getElementById('active-ms-id').innerText = "MS_PAYMENT_HASH_999";
+      document.getElementById('required-count').innerText = threshold;
+      document.getElementById('approvals-count').innerText = approvals;
+      document.getElementById('signing-console').style.display = 'block';
+    }
+
+    function signPayment(signer) {
+      approvals++;
+      document.getElementById('approvals-count').innerText = approvals;
+      alert(`Signature cast successfully by ${signer}!`);
+      if (approvals >= threshold) {
+        document.getElementById('exec-btn').disabled = false;
+      }
+    }
+
+    function executePayment() {
+      alert("✅ Multi-Signature threshold met. Payment settled on-chain!");
+      location.reload();
+    }
+  </script>
+</body>
+</html>

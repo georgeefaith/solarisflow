@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarisFlow - Payment Receipt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0b0f19;
+      --color-surface: rgba(17, 24, 39, 0.7);
+      --color-border: rgba(255, 255, 255, 0.08);
+      --color-primary: #3b82f6;
+      --color-text-primary: #f8fafc;
+      --color-text-secondary: #94a3b8;
+    }
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text-primary);
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
+    }
+    .receipt-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      margin-bottom: 1.5rem;
+    }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .item-label {
+      color: var(--color-text-secondary);
+    }
+    .divider {
+      border-top: 1px solid var(--color-border);
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="receipt-card">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚡</div>
+      <h2 style="margin: 0; font-family: 'Outfit'; font-weight: 700;">SolarisFlow Receipt</h2>
+      <p style="color: var(--color-text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">Transaction Confirmed On-Chain</p>
+    </div>
+
+    <div style="text-align: center;">
+      <span class="status-badge">SUCCESSFUL</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="item-row">
+      <span class="item-label">Order ID</span>
+      <strong id="order-id">ORDER_001</strong>
+    </div>
+    <div class="item-row">
+      <span class="item-label">Payer Account</span>
+      <code id="payer-address" style="font-size: 0.8rem;">GBPAY...1</code>
+    </div>
+    <div class="item-row">
+      <span class="item-label">Merchant Account</span>
+      <code id="merchant-address" style="font-size: 0.8rem;">GBMER...1</code>
+    </div>
+    <div class="item-row">
+      <span class="item-label">Memo Description</span>
+      <span id="memo">Web subscription</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="item-row" style="font-size: 1.2rem; font-weight: 700;">
+      <span>Amount Paid</span>
+      <span id="amount" style="color: var(--color-primary);">1,500 XLM</span>
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('order_id')) {
+      document.getElementById('order-id').innerText = urlParams.get('order_id');
+      document.getElementById('amount').innerText = (urlParams.get('amount') || '1,000') + ' XLM';
+      document.getElementById('memo').innerText = urlParams.get('memo') || 'Custom Invoice';
+    }
+  </script>
+</body>
+</html>
