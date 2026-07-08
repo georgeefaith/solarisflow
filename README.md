@@ -1,5 +1,7 @@
 # SolarisFlow
 
+![SolarisFlow Banner](docs/images/solarisflow_banner.jpg)
+
 **Scalable, secure, and decentralized payment processing smart contracts for Soroban on Stellar.**
 
 SolarisFlow is a production-grade payment processing smart contract for the Stellar Soroban network.
