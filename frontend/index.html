@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarisFlow - Portals Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0b0f19;
+      --color-surface: rgba(17, 24, 39, 0.7);
+      --color-border: rgba(255, 255, 255, 0.08);
+      --color-primary: #3b82f6;
+      --color-text-primary: #f8fafc;
+      --color-text-secondary: #94a3b8;
+    }
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text-primary);
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+    }
+    .container {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #d946ef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .portal-link {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: var(--color-text-primary);
+      transition: all 0.3s ease;
+      display: block;
+      text-align: left;
+    }
+    .portal-link:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    .portal-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: #3b82f6;
+    }
+    .portal-desc {
+      color: var(--color-text-secondary);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SolarisFlow</h1>
+    <p style="color: var(--color-text-secondary);">Decentralized Payment Processing Portals</p>
+
+    <div class="grid">
+      <a href="history.html" class="portal-link">
+        <div class="portal-title">📋 Payment History Dashboard</div>
+        <div class="portal-desc">Browse, filter, and sort payment records on-chain or preview in demo mode.</div>
+      </a>
+      <a href="receipt.html?order_id=ORDER_001&amount=1500&memo=Web%20Subscription" class="portal-link">
+        <div class="portal-title">🎫 Interactive Payment Receipt</div>
+        <div class="portal-desc">View details and proof of transaction confirmations for individual orders.</div>
+      </a>
+      <a href="multisig.html" class="portal-link">
+        <div class="portal-title">👥 Multi-Signature Payment Portal</div>
+        <div class="portal-desc">Initiate transactions, collect signers' approvals, and execute on-chain.</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
